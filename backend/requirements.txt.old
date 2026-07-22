@@ -1,0 +1,49 @@
+# --- Web framework ---
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+
+# --- Configurazione ---
+pydantic==2.10.4
+pydantic-settings==2.7.0
+python-dotenv==1.0.1
+
+# --- LangChain (orchestrator) ---
+langchain==0.3.13
+langchain-core==0.3.28
+langchain-community==0.3.13
+langchain-openai==0.2.14
+langchain-chroma==0.1.4
+langchain-text-splitters==0.3.4
+
+# --- Retrieval A: ChromaDB locale ---
+chromadb==0.5.23
+
+# --- Retrieval B: Azure AI Search ---
+azure-search-documents==11.5.2
+
+# --- Storage locale/Azure ---
+azure-storage-blob==12.24.0
+
+# --- Autenticazione Azure (Microsoft Entra ID, opzionale per Azure OpenAI) ---
+azure-identity==1.19.0
+
+# --- Long memory: Azure Cosmos DB ---
+azure-cosmos==4.9.0
+
+azure-core==1.32.0
+
+# --- Parsing documenti ---
+pypdf==5.1.0
+python-docx==1.1.2
+docx2txt
+
+# --- LLM tokenizer (dipendenza di langchain-openai) ---
+tiktoken==0.8.0
+
+# --- Utility ---
+tenacity==9.0.0
+
+langchain-community docx2txt pypdf
+
+langchain-azure-cosmosdb
