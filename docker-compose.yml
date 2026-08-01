@@ -1,0 +1,32 @@
+services:
+  # 1. Servizio Backend
+  backend:
+    image: img-be-resumesearch:v1
+    container_name: resume-backend
+    restart: always
+    # Carica le variabili dal file .env dentro al container
+    env_file:
+      - ./backend/.env
+    ports:
+      - "8000:8000"  # Porta Host : Porta Container di FastAPI
+    healthcheck:
+      #test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')\" || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  # 3. Servizio Frontend
+  frontend:
+    image: img-fe-resumesearch:v1
+    container_name: resume-frontend
+    restart: always
+    ports:
+      - "5173:5173"
+    # Il frontend attende che il backend sia completamente pronto ("healthy")
+    depends_on:
+      backend:
+        condition: service_healthy
+
+# volumes:
+#   db_data:
